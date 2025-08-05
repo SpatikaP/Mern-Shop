@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend 
+  namespace: product-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+     containers:
+     - name: frontend
+       image: product-app:frontend # Replace with the actual image
+       ports:
+       - containerPort: 3000
+       env:
+       - name: REACT_APP_API_URL
+         value: ""
+       resources:
+         requests:
+           memory: "512Mi"
+           cpu: "250m"
+         limits:
+           memory: "1Gi"
+           cpu: "500m"
